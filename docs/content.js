@@ -1,3 +1,4 @@
+import {colleges} from './study.js';
 // Original teaching text. Source locators refer to the user's private copy;
 // no scans or OCR text are included in the public application.
 const p=(title,text,kind='A')=>({title,text,kind});
@@ -50,5 +51,5 @@ export function listeningSections(lesson){
  if(lesson.example)parts.push({title:lesson.example.title,text:narratedExamples[lesson.id]||`${lesson.example.text} ${lesson.example.steps.join(' ')} De uitkomst: ${lesson.example.result} De betekenis: ${lesson.example.meaning}`});
  if(lesson.note)parts.push({title:'Broncontrole',text:lesson.note});
  parts.push({title:'Ontwerpconsequentie',text:`Aanvullende synthese. ${lesson.engineering}`},{title:'F1 application',text:`Aanvullende F1-context. ${lesson.f1}`},{title:'Denkvragen',text:lesson.quiz.map(x=>x.prompt).join(' Neem even tijd om zelf te antwoorden. ')});
- return parts;
+ return [...parts,colleges.get(lesson.id)];
 }
